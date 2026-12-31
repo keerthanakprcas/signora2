@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_animations.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../screens/traffic_rules_screen.dart';
 import '../../../../widgets/responsive_layout.dart';
 import '../../../../widgets/rounded_info_card.dart';
 
@@ -60,6 +61,12 @@ class _HomePageState extends State<HomePage> {
       title: 'Consumer Protection',
       subtitle: 'Filing claims for defective goods and unfair practices.',
       category: 'Consumer',
+    ),
+    (
+      icon: Icons.traffic_rounded,
+      title: 'Indian Traffic Rules',
+      subtitle: 'Road rules, examples, penalties, and safety tips.',
+      category: 'Safety',
     ),
   ];
 
@@ -258,7 +265,15 @@ class _HomePageState extends State<HomePage> {
                             icon: item.icon,
                             title: item.title,
                             subtitle: item.subtitle,
-                            onTap: () {},
+                            onTap: () {
+                            if (item.title == 'Indian Traffic Rules') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const TrafficRulesScreen(),
+                                ),
+                              );
+                            }
+                          },
                           ),
                         );
                       },
