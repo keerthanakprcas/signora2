@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_animations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../providers/bookmark_provider.dart';
+import '../../../../screens/emergency_screen.dart';
 import '../../../../screens/legal_rights_screen.dart';
 import '../../../../screens/quiz_screen.dart';
 import '../../../../screens/safety_tips_screen.dart';
@@ -83,6 +84,12 @@ class _HomePageState extends State<HomePage> {
       title: 'Legal & Safety Quiz',
       subtitle: 'Test your knowledge of Indian laws and traffic rules.',
       category: 'Rights',
+    ),
+    (
+      icon: Icons.emergency_outlined,
+      title: 'Emergency Assistance',
+      subtitle: 'Important helpline numbers and step-by-step guidance.',
+      category: 'Safety',
     ),
   ];
 
@@ -356,6 +363,12 @@ class _HomePageState extends State<HomePage> {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
                                         builder: (_) => const QuizScreen(),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Emergency Assistance') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const EmergencyScreen(),
                                       ),
                                     );
                                   }
