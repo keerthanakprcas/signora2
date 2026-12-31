@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/pages/home_page.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const SignoraApp());
@@ -15,7 +15,7 @@ class SignoraApp extends StatelessWidget {
       title: 'Signora – Legal Awareness',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const HomePage(),
+      home: const SplashScreen(),
     );
   }
 }

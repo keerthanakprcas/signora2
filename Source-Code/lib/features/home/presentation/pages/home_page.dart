@@ -52,14 +52,18 @@ class HomePage extends StatelessWidget {
                         ),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(
-                            Icons.balance_rounded,
-                            color: AppTheme.surfaceWhite,
-                            size: 40,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                              'assets/images/splash_logo.png',
+                              width: 48,
+                              height: 48,
+                              fit: BoxFit.contain,
+                            ),
                           ),
-                          SizedBox(width: 16),
+                          const SizedBox(width: 16),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
