@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_animations.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../providers/bookmark_provider.dart';
 import '../../../../screens/legal_rights_screen.dart';
 import '../../../../screens/safety_tips_screen.dart';
 import '../../../../screens/traffic_rules_screen.dart';
@@ -267,62 +268,88 @@ class _HomePageState extends State<HomePage> {
                       itemCount: guides.length,
                       itemBuilder: (context, index) {
                         final item = guides[index];
-                        return FadeSlideTransition(
-                          delay: Duration(milliseconds: 70 * (index + 1)),
-                          child: RoundedInfoCard(
-                            icon: item.icon,
-                            title: item.title,
-                            subtitle: item.subtitle,
-                            onTap: () {
-                            if (item.title == 'Indian Traffic Rules') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const TrafficRulesScreen(),
-                                ),
-                              );
-                            } else if (item.title == 'Know Your Rights') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const LegalRightsScreen(
-                                    initialCategory: 'Fundamental',
+                        final bookmarks = BookmarkProvider.instance;
+                        return ListenableBuilder(
+                          listenable: bookmarks,
+                          builder: (context, _) {
+                            final saved = bookmarks.isBookmarked(item.title);
+                            return FadeSlideTransition(
+                              delay: Duration(milliseconds: 70 * (index + 1)),
+                              child: RoundedInfoCard(
+                                icon: item.icon,
+                                title: item.title,
+                                subtitle: item.subtitle,
+                                trailing: IconButton(
+                                  icon: Icon(
+                                    saved
+                                        ? Icons.bookmark_rounded
+                                        : Icons.bookmark_border_rounded,
+                                    color: AppTheme.primaryBlue,
                                   ),
+                                  onPressed: () {
+                                    bookmarks.toggleBookmark(
+                                      BookmarkItem(
+                                        id: item.title,
+                                        title: item.title,
+                                        subtitle: item.subtitle,
+                                        category: item.category,
+                                        icon: item.icon,
+                                      ),
+                                    );
+                                  },
                                 ),
-                              );
-                            } else if (item.title == 'Women & Workplace Safety') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const LegalRightsScreen(
-                                    initialCategory: 'Women',
-                                  ),
-                                ),
-                              );
-                            } else if (item.title == 'Consumer Protection') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const LegalRightsScreen(
-                                    initialCategory: 'Consumer',
-                                  ),
-                                ),
-                              );
-                            } else if (item.title == 'Cyberbullying & Privacy') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const SafetyTipsScreen(
-                                    initialCategory: 'Cyber',
-                                  ),
-                                ),
-                              );
-                            } else if (item.title == 'Safety Tips') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const SafetyTipsScreen(
-                                    initialCategory: 'Road',
-                                  ),
-                                ),
-                              );
-                            }
+                                onTap: () {
+                                  if (item.title == 'Indian Traffic Rules') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const TrafficRulesScreen(),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Know Your Rights') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const LegalRightsScreen(
+                                          initialCategory: 'Fundamental',
+                                        ),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Women & Workplace Safety') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const LegalRightsScreen(
+                                          initialCategory: 'Women',
+                                        ),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Consumer Protection') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const LegalRightsScreen(
+                                          initialCategory: 'Consumer',
+                                        ),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Cyberbullying & Privacy') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const SafetyTipsScreen(
+                                          initialCategory: 'Cyber',
+                                        ),
+                                      ),
+                                    );
+                                  } else if (item.title == 'Safety Tips') {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const SafetyTipsScreen(
+                                          initialCategory: 'Road',
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                            );
                           },
-                          ),
                         );
                       },
                     ),

@@ -6,6 +6,7 @@ class RoundedInfoCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onTap;
+  final Widget? trailing;
 
   const RoundedInfoCard({
     super.key,
@@ -13,6 +14,7 @@ class RoundedInfoCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onTap,
+    this.trailing,
   });
 
   @override
@@ -63,11 +65,12 @@ class RoundedInfoCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-                color: AppTheme.textMuted,
-              ),
+              trailing ??
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 16,
+                    color: AppTheme.textMuted,
+                  ),
             ],
           ),
         ),
