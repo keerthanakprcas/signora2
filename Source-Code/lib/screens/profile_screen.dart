@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_animations.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/bookmark_provider.dart';
+import '../services/auth_service.dart';
+import 'auth_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -115,6 +117,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onPressed: _editProfile,
                           icon: const Icon(Icons.edit_outlined, size: 18),
                           label: const Text('Edit Profile'),
+                        ),
+                        const SizedBox(height: 10),
+                        TextButton.icon(
+                          onPressed: () async {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const AuthScreen(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.login_rounded, size: 18),
+                          label: const Text('Sign In / Register'),
+                        ),
+                        TextButton.icon(
+                          onPressed: () async {
+                            await AuthService.instance.signOut();
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Signed out')),
+                            );
+                          },
+                          icon: const Icon(Icons.logout_rounded, size: 18),
+                          label: const Text('Logout'),
                         ),
                       ],
                     ),
