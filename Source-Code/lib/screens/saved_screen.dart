@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_animations.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/bookmark_provider.dart';
+import '../widgets/app_state_widgets.dart';
 
 class SavedScreen extends StatelessWidget {
   const SavedScreen({super.key});
@@ -18,38 +19,11 @@ class SavedScreen extends StatelessWidget {
           builder: (context, _) {
             final items = provider.items;
             if (items.isEmpty) {
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.bookmark_border_rounded,
-                        size: 56,
-                        color: AppTheme.primaryBlue,
-                      ),
-                      SizedBox(height: 12),
-                      Text(
-                        'No saved items yet',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textDark,
-                        ),
-                      ),
-                      SizedBox(height: 6),
-                      Text(
-                        'Tap the bookmark icon on any legal guide to save it here.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: AppTheme.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              return const AppEmptyView(
+                icon: Icons.bookmark_border_rounded,
+                title: 'No saved items yet',
+                subtitle:
+                    'Tap the bookmark icon on any legal guide to save it here.',
               );
             }
 
