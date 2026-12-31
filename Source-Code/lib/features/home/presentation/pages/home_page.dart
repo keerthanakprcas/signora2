@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../providers/bookmark_provider.dart';
 import '../../../../screens/emergency_screen.dart';
 import '../../../../screens/legal_rights_screen.dart';
+import '../../../../screens/notifications_screen.dart';
 import '../../../../screens/quiz_screen.dart';
 import '../../../../screens/safety_tips_screen.dart';
 import '../../../../screens/traffic_rules_screen.dart';
@@ -118,6 +119,19 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Signora – Legal Awareness'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Notifications',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
