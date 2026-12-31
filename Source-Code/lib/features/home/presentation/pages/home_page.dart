@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_animations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../screens/legal_rights_screen.dart';
+import '../../../../screens/safety_tips_screen.dart';
 import '../../../../screens/traffic_rules_screen.dart';
 import '../../../../widgets/responsive_layout.dart';
 import '../../../../widgets/rounded_info_card.dart';
@@ -67,6 +68,12 @@ class _HomePageState extends State<HomePage> {
       icon: Icons.traffic_rounded,
       title: 'Indian Traffic Rules',
       subtitle: 'Road rules, examples, penalties, and safety tips.',
+      category: 'Safety',
+    ),
+    (
+      icon: Icons.health_and_safety_outlined,
+      title: 'Safety Tips',
+      subtitle: 'Road, personal, cyber, and emergency safety guides.',
       category: 'Safety',
     ),
   ];
@@ -294,6 +301,22 @@ class _HomePageState extends State<HomePage> {
                                 MaterialPageRoute(
                                   builder: (_) => const LegalRightsScreen(
                                     initialCategory: 'Consumer',
+                                  ),
+                                ),
+                              );
+                            } else if (item.title == 'Cyberbullying & Privacy') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const SafetyTipsScreen(
+                                    initialCategory: 'Cyber',
+                                  ),
+                                ),
+                              );
+                            } else if (item.title == 'Safety Tips') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const SafetyTipsScreen(
+                                    initialCategory: 'Road',
                                   ),
                                 ),
                               );
