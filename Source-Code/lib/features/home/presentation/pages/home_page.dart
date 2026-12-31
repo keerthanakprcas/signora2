@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_animations.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../screens/legal_rights_screen.dart';
 import '../../../../screens/traffic_rules_screen.dart';
 import '../../../../widgets/responsive_layout.dart';
 import '../../../../widgets/rounded_info_card.dart';
@@ -270,6 +271,30 @@ class _HomePageState extends State<HomePage> {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) => const TrafficRulesScreen(),
+                                ),
+                              );
+                            } else if (item.title == 'Know Your Rights') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const LegalRightsScreen(
+                                    initialCategory: 'Fundamental',
+                                  ),
+                                ),
+                              );
+                            } else if (item.title == 'Women & Workplace Safety') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const LegalRightsScreen(
+                                    initialCategory: 'Women',
+                                  ),
+                                ),
+                              );
+                            } else if (item.title == 'Consumer Protection') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const LegalRightsScreen(
+                                    initialCategory: 'Consumer',
+                                  ),
                                 ),
                               );
                             }
