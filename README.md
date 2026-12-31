@@ -68,6 +68,22 @@ Source-Code/
 
 ---
 
+---
+
+## Technical Workflow
+
+```text
+User → Flutter UI → Providers → Services → Firebase (Auth & Firestore)
+```
+
+1. **User:** Interacts with the app (browsing legal guides, searching, bookmarking, taking quizzes, or signing in).
+2. **Flutter UI (`screens/` & `widgets/`):** Captures user input, renders responsive blue-and-white Material 3 cards, and displays loading, error, or empty states.
+3. **Providers (`providers/`):** Manages reactive state (e.g., `BookmarkProvider`) and notifies UI listeners on updates.
+4. **Services (`services/`):** Encapsulates business logic and external integrations (`AuthService`, `FirestoreService`, `NotificationService`).
+5. **Firebase (`firebase_auth` & `cloud_firestore`):** Handles email/password authentication and securely stores user profiles, bookmarks, and quiz results.
+
+---
+
 ## Getting Started
 
 1. Navigate to `Source-Code/`:
